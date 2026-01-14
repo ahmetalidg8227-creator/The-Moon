@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Lamba | Ahmet Ali</title>
+    <style>
+        :root {
+            --bg-dark: #0f051d;
+            --lamp-metal: #2d2d2d;
+            --neon-purple: #a855f7;
+            --light-color: #fffb96;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-dark);
+            transition: background 0.6s ease;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body.on { background-color: #1e1135; }
+
+        .lamp-scene {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* IŞIK HÜZMESİ - DAHA GERÇEKÇİ */
+        .light-glow {
+            position: absolute;
+            top: 70px;
+            width: 450px;
+            height: 550px;
+            background: radial-gradient(circle at top, rgba(255, 251, 150, 0.3), transparent 75%);
+            clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+            opacity: 0;
+            transition: 0.4s ease;
+            pointer-events: none;
+        }
+        body.on .light-glow { opacity: 1; }
+
+        /* LAMBA BAŞLIĞI (ŞAPKA) */
+        .lamp-top {
+            width: 160px;
+            height: 100px;
+            background: var(--lamp-metal);
+            border-radius: 80px 80px 15px 15px;
+            position: relative;
+            z-index: 10;
+            border-bottom: 4px solid #1a1a1a;
+            transition: 0.4s;
+        }
+        body.on .lamp-top {
+            background: var(--light-color);
+            box-shadow: 0 -5px 20px rgba(255,251,150,0.5), 0 0 80px var(--light-color);
+        }
+
+        /* LAMBA GÖVDESİ (DİREK) */
+        .lamp-neck {
+            width: 12px;
+            height: 180px;
+            background: linear-gradient(to right, #222, #444, #222);
+            position: relative;
+            z-index: 5;
+        }
+
+        /* LAMBA TABANI */
+        .lamp-base {
+            width: 140px;
+            height: 20px;
+            background: var(--lamp-metal);
+            border-radius: 50% / 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+        }
+
+        /* İP VE TUTAMAK */
+        .pull-cord {
+            position: absolute;
+            top: 95px;
+            right: 45px;
+            width: 3px;
+            height: 90px;
+            background: #888;
+            cursor: pointer;
+            z-index: 8;
+            transition: height 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .pull-cord:active { height: 120px; }
+
+        .cord-handle {
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle at 30% 30%, #fff, #999);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -7px;
+            left: -5.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* GERİ BUTONU */
+        .btn-back {
+            position: fixed;
+            bottom: 30px;
+            padding: 10px 20px;
+            color: #a855f7;
+            text-decoration: none;
+            border: 1px solid #a855f7;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .btn-back:hover { background: #a855f7; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="lamp-scene">
+        <div class="light-glow"></div>
+        <div class="lamp-top"></div>
+        <div class="lamp-neck"></div>
+        <div class="lamp-base"></div>
+
+        <div class="pull-cord" id="pullCord">
+            <div class="cord-handle"></div>
+        </div>
+    </div>
+
+    <a href="projeler.html" class="btn-back">← PROJELERE DÖN</a>
+
+    <script>
+        const cord = document.getElementById('pullCord');
+        const body = document.body;
+
+        cord.addEventListener('click', () => {
+            body.classList.toggle('on');
+            
+            // Küçük bir titreşim efekti (Varsa mobilde çalışır)
+            if (window.navigator.vibrate) {
+                window.navigator.vibrate(50);
+            }
+        });
+    </script>
+</body>
+</html>

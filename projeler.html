@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projelerim | Ahmet Ali</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f051d;
+            --primary-gradient: linear-gradient(135deg, #6e48aa, #9d50bb);
+            --text-white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                              radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            color: var(--text-white);
+            min-height: 100vh;
+            padding: 60px 10%;
+        }
+
+        .header-area { margin-bottom: 40px; border-left: 4px solid #ff00cc; padding-left: 20px; }
+        h1 { font-size: 2.5rem; background: linear-gradient(to right, #fff, #9d50bb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .project-list {
+            background: var(--glass);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 25px;
+            text-decoration: none;
+            color: #e0e0e0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .list-item:hover { background: rgba(255, 255, 255, 0.1); padding-left: 35px; color: #ff00cc; }
+        .icon { font-size: 1.4rem; margin-right: 15px; }
+        .file-name { font-weight: 500; font-size: 1.1rem; flex-grow: 1; }
+        .back-home { display: inline-block; margin-top: 40px; padding: 12px 25px; background: var(--primary-gradient); border-radius: 12px; color: white; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="header-area">
+        <h1>Projeler Dizin Listesi</h1>
+        <p style="color: #b0a4c0;">Tüm çalışmalarım burada listelenmiştir.</p>
+    </div>
+
+    <div class="project-list">
+        <a href="particle.html" class="list-item">
+            <span class="icon">✨</span>
+            <span class="file-name">Particles to Text (Yeni)</span>
+        </a>
+        <a href="animasyon.html" class="list-item">
+            <span class="icon">🎬</span>
+            <span class="file-name">animasyon.html</span>
+        </a>
+        <a href="lamp.html" class="list-item">
+            <span class="icon">💡</span>
+            <span class="file-name">lamp.html</span>
+        </a>
+        <a href="kelimeler.html" class="list-item">
+            <span class="icon">✍️</span>
+            <span class="file-name">Kelimeler</span>
+        </a>
+        <a href="taskagitmakas.html" class="list-item">
+            <span class="icon">🖱️</span>
+            <span class
